@@ -1,5 +1,5 @@
 Welcome to the HajimeAPI4J wiki!
-English version is available here
+English version is available [[Home]]
 
 # ようこそ！
 
