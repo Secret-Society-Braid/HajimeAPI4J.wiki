@@ -315,7 +315,7 @@ builder.setProduction(/* ListParameter.Production内の */)
 |値|列挙との対応|簡易説明|
 |:--:|:--:|:--:|
 |cg|ListParameter.Production.CINDERELLA_GIRLS|346プロダクション所属アイドル|
-|765|ListParameter.Production.NAMCO_ALL_STARS|765プロダクション所属アイドル|
+|765|ListParameter.Production.NAMCO_PRODUCTION|765プロダクション所属アイドル|
 |sc|ListParameter.Production.SHINY_COLORS|283プロダクション所属アイドル|
 |315|ListParameter.Production.SIDEM_315_PRODUCTION|315プロダクション所属アイドル|
 
