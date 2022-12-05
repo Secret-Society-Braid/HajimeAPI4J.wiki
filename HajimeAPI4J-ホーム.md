@@ -24,7 +24,7 @@ English version is available [[Home]]
 
 ### /List エンドポイント
 
-詳しい説明はこちらから
+詳しい説明は[[こちら|listエンドポイント]]から
 
 API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/list?type=music`
 
@@ -162,7 +162,7 @@ class Scratch {
 
 ### /tax エンドポイント
 
-詳しい説明はこちらから
+詳しい説明は[[こちら|taxエンドポイント]]から
 
 API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/tax?id=1665`
 
@@ -227,7 +227,7 @@ class TaxWithId {
 
 ### /music エンドポイント
 
-詳しい説明はこちらから
+詳しい説明は[[こちら|musicエンドポイント]]から
 
 API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/music?id=3525`
 
