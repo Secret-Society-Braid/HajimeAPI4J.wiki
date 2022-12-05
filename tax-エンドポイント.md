@@ -121,7 +121,7 @@ TaxEndPointBuilder builder = TaxEndPointBuilder.createWithLiveDate(/* ライブ�
 
 ライブの開催日付を指定してインスタンスを作成します。（完全一致）
 
-[[unit_name パラメータ]]と同じく、完全一致を使用することは推奨されていません。
+unit_name パラメータ と同じく、完全一致を使用することは推奨されていません。
 
 こちらではURLスキームの「`https://fujiwarahaji.me/live/`」以降のスラッグと呼ばれる部分からデータを取得しているため、取得結果が完全でない、同じ日付に開催された複数のライブを正常に取得できない可能性があります。
 
