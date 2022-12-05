@@ -160,7 +160,7 @@ builder.setMusicType(ListParameter.MusicType.CINDERELLA_GIRLS, ListParameter.Mus
 上記は一例です。
 全てのセッターについては javadoc を参照ください。
 
-### 各種パラメータについて
+### 必須パラメータについて
 
 #### type パラメータ
 
@@ -184,6 +184,8 @@ list エンドポイントは以下の `type`パラメータが指定可能と�
 *注意*
 
 パラメータ文字列を直接`createFor`に指定することもできますが、意図しないURIを生成してしまう恐れがあるため、上記の列挙を使用することを強く推奨します。
+
+### 各種任意パラメータについて
 
 #### limit パラメータ
 
