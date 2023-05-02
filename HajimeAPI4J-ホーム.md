@@ -7,6 +7,8 @@ English version is available [[Home]]
 
 参照元である HajimeAPI 様の [APIドキュメント](https://api.fujiwarahaji.me/doc/v2) も併せてご参照ください！
 
+APIの変更点に関する概要をご覧になりたい方は [[バージョンごとの変更点概要]] をご参照ください！
+
 ## 対応APIバージョン等
 
 | APIバージョン | 対応するラッパーバージョン | 備考 |
