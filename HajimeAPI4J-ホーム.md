@@ -24,7 +24,7 @@ English version is available [[Home]]
 
 ### /List エンドポイント
 
-詳しい説明は[[こちら|listエンドポイント]]から
+詳しい説明はこちらから
 
 API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/list?type=music`
 
@@ -42,13 +42,13 @@ class AllMusicList {
     ListEndPointBuilder builder = ListEndPointBuilder.createFor(Type.MUSIC);  
   
     // 同期的に情報を取得する場合  
-    List<ListEndPoint> responseSync = builder.build().complete();  
+    List<ListEndPoint> responseSync = builder.build().handleSync();  
   
     // 取得した情報を出力  
     responseSync.forEach(System.out::println);  
   
     // 非同期的に情報を取得する場合  
-    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().submit();  
+    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().handleAsync();  
   
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -77,13 +77,13 @@ class SearchMusicList {
         .setLimit(1); // 1件のみ取得  
   
     // 同期的にリクエストを送信  
-    List<ListEndPoint> responseSync = builder.build().complete();  
+    List<ListEndPoint> responseSync = builder.build().handleSync();  
   
     // 取得した情報を出力  
     responseSync.forEach(System.out::println);  
   
     // 非同期的にリクエストを送信  
-    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().submit();  
+    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().handleAsync();  
   
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -111,13 +111,13 @@ class LiveWithSearchList {
         .setSearch("Funky Dancing"); // タイトルに「Funky Dancing」が含まれるライブのみを取得  
   
     // 同期的にリクエストを送信  
-    List<ListEndPoint> responseSync = builder.build().complete();  
+    List<ListEndPoint> responseSync = builder.build().handleSync();  
   
     // 取得した情報を出力  
     responseSync.forEach(System.out::println);  
   
     // 非同期的にリクエストを送信  
-    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().submit();  
+    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().handleASync();  
   
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -146,13 +146,13 @@ class Scratch {
         .setProduction(Production.NAMCO_ALL_STARS); // 765プロダクションに所属するアイドルのみを取得  
   
     // 同期的にリクエストを送信  
-    List<ListEndPoint> responseSync = builder.build().complete();  
+    List<ListEndPoint> responseSync = builder.build().handleSync();  
   
     // 取得した情報を出力  
     responseSync.forEach(System.out::println);  
   
     // 非同期的にリクエストを送信  
-    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().submit();  
+    CompletableFuture<List<ListEndPoint>> responseAsync = builder.build().handleASync();  
   
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -162,7 +162,7 @@ class Scratch {
 
 ### /tax エンドポイント
 
-詳しい説明は[[こちら|taxエンドポイント]]から
+詳しい説明はこちらから
 
 API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/tax?id=1665`
 
@@ -178,13 +178,13 @@ class TaxWithId {
     TaxEndPointBuilder builder = TaxEndPointBuilder.createWithId(1665);  
   
     // 同期的にリクエストを送信  
-    TaxEndPoint responseSync = builder.build().complete();  
+    TaxEndPoint responseSync = builder.build().handleSync();  
   
     // 取得した情報を出力  
     System.out.println(responseSync);  
   
     // 非同期的にリクエストを送信  
-    CompletableFuture<TaxEndPoint> responseAsync = builder.build().submit();  
+    CompletableFuture<TaxEndPoint> responseAsync = builder.build().handleASync();  
   
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -211,13 +211,13 @@ class TaxWithId {
         .setMusicType(MusicType.JOINT, MusicType.CINDERELLA_GIRLS); // 合同楽曲、シンデレラ曲を取得  
   
     // 同期的にリクエストを送信  
-    TaxEndPoint responseSync = builder.build().complete();  
+    TaxEndPoint responseSync = builder.build().handleSync();  
   
     // 取得した情報を出力  
     System.out.println(responseSync);  
   
     // 非同期的にリクエストを送信  
-    CompletableFuture<TaxEndPoint> responseAsync = builder.build().submit();  
+    CompletableFuture<TaxEndPoint> responseAsync = builder.build().handleASync();  
   
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -227,7 +227,7 @@ class TaxWithId {
 
 ### /music エンドポイント
 
-詳しい説明は[[こちら|musicエンドポイント]]から
+詳しい説明はこちらから
 
 API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/music?id=3525`
 
@@ -243,13 +243,13 @@ class Scratch {
     MusicEndPointBuilder builder = MusicEndPointBuilder.createWith(3525);  
     
     // 同期的にリクエストを送信  
-    MusicEndPoint responseSync = builder.build().complete();  
+    MusicEndPoint responseSync = builder.build().handleSync();  
     
     // 取得した情報を出力  
     System.out.println(responseSync);  
     
     // 非同期的にリクエストを送信  
-    CompletableFuture<MusicEndPoint> responseAsync = builder.build().submit();  
+    CompletableFuture<MusicEndPoint> responseAsync = builder.build().handleASync();  
     
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
@@ -275,13 +275,13 @@ class Scratch {
     builder.setHide(Hide.CD_MEMBER, Hide.LIVE_MEMBER); // CDメンバーとライブメンバーを非表示にする  
     
     // 同期的にリクエストを送信  
-    MusicEndPoint responseSync = builder.build().complete();  
+    MusicEndPoint responseSync = builder.build().handleSync();  
     
     // 取得した情報を出力  
     System.out.println(responseSync);  
     
     // 非同期的にリクエストを送信  
-    CompletableFuture<MusicEndPoint> responseAsync = builder.build().submit();  
+    CompletableFuture<MusicEndPoint> responseAsync = builder.build().handleASync();  
     
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
