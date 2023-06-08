@@ -13,7 +13,9 @@ Please also refer to HajimeAPI's [API Documentation](https://api.fujiwarahaji.me
 | :--: | :--: | :--: |
 | v1 | (v1.0.0, v2.0.7-Experimental) | no bug reports or new feature requests are acceptable. |
 | v2 | \[v3.0.0, v5.0.0.0-Alpha.1)  | Only bug reports can be acceptable. |
-| v2.1 | \[v5.0.0.0-Alpha.1, ) | All bug reports or new feature requests are acceptable. Please use this version in general. |
+| v2.1 | \[v5.x.x.x) | Bug reports and Security issues can be acceptable. It might take longer to implement new features to this version. |
+| v3 | \[ v6.0.0.0-Alpha.1, ) | All bug reports and new feature requests can be acceptable. Both v5 and v6 version can be used in general. |
+
 
 
 ## Code examples
