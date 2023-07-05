@@ -28,7 +28,7 @@ APIの変更点に関する概要をご覧になりたい方は [[バージョ�
 
 詳しい説明はこちらから
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/list?type=music`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/list?type=music`
 
 ```java
 import hajimeapi4j.api.endpoint.ListEndPoint;  
@@ -58,7 +58,7 @@ class AllMusicList {
 }
 ```
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/list?type=music&search=器&limit=1`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/list?type=music&search=器&limit=1`
 
 ```java
 import hajimeapi4j.api.endpoint.ListEndPoint;  
@@ -93,7 +93,7 @@ class SearchMusicList {
 }
 ```
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/list?type=live&search=Funky Dancing`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/list?type=live&search=Funky Dancing`
 
 ```java
 import hajimeapi4j.api.endpoint.ListEndPoint;  
@@ -127,7 +127,7 @@ class LiveWithSearchList {
 }
 ```
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/list?type=idol&production=765`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/list?type=idol&production=765`
 
 ```java
 import hajimeapi4j.api.endpoint.ListEndPoint;  
@@ -166,7 +166,7 @@ class Scratch {
 
 詳しい説明はこちらから
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/tax?id=1665`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/tax?id=1665`
 
 ```java
 import hajimeapi4j.api.endpoint.TaxEndPoint;  
@@ -194,7 +194,7 @@ class TaxWithId {
 }
 ```
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/tax?idol_name=春日未来&music_type=joint,cg`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/tax?idol_name=春日未来&music_type=joint,cg`
 
 ```java
 import hajimeapi4j.api.endpoint.TaxEndPoint;  
@@ -231,7 +231,7 @@ class TaxWithId {
 
 詳しい説明はこちらから
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/music?id=3525`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/music?id=3525`
 
 ```java
 import hajimeapi4j.api.endpoint.MusicEndPoint;  
@@ -259,7 +259,7 @@ class Scratch {
 }
 ```
 
-API公式ドキュメント例：`https://api.fujiwarahaji.me/v2.1/music?id=2907&hide=cd-member,live-member`
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/music?id=2907&hide=cd-member,live-member`
 
 ```java
 import hajimeapi4j.api.endpoint.MusicEndPoint;  
@@ -288,6 +288,62 @@ class Scratch {
     // コールバックを設定  
     responseAsync.thenAccept(System.out::println);  
   }  
+}
+```
+
+### /movie エンドポイント
+
+詳しい説明はこちらから
+
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/movie?id=3474`
+
+```java
+
+class MovieEndPoint {
+
+  public static void main(String... args) {
+    // ビルダークラスからインスタンスを生成
+    MovieEndPointBuilder builder = MovieEndPointBuilder.createWith(3474);
+
+    // 同期的にリクエストを送信
+    MusicEndPoint responseSync = builder.build().handleSync();
+
+    // 取得した情報を出力
+    responseSync.get().ifPresent(System.out::println);
+
+    // 非同期的にリクエストを送信
+    CompletableFuture<MovieEndPoint> responseAsync = builder.build().handleAsync();
+
+    // コールバックを設定
+    String response = responseAsync.thenAccept(Optional::get);
+  }
+}
+```
+
+API公式ドキュメント例：`https://api.fujiwarahaji.me/v3/movie?id=4436&plain=true`
+
+```java
+
+class MovieEndPoint {
+
+  public static void main(String... args) {
+    // ビルダークラスからインスタンスを生成
+    MovieEndPointBuilder builder = MovieEndPointBuilder.createWith(3474);
+
+    builder.setPlain(true);
+
+    // 同期的にリクエストを送信
+    MusicEndPoint responseSync = builder.build().handleSync();
+
+    // 取得した情報を出力
+    responseSync.get().ifPresent(System.out::println);
+
+    // 非同期的にリクエストを送信
+    CompletableFuture<MovieEndPoint> responseAsync = builder.build().handleAsync();
+
+    // コールバックを設定
+    String response = responseAsync.thenAccept(Optional::get);
+  }
 }
 ```
 
